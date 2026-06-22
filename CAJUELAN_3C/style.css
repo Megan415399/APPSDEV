@@ -1,0 +1,148 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f7fa;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.container{
+    width:100%;
+    max-width:600px;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:10px;
+}
+
+.date{
+    text-align:center;
+    color:gray;
+    margin-bottom:20px;
+}
+
+.input-section{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.input-section input{
+    flex:1;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:10px;
+}
+
+.input-section button{
+    padding:12px 20px;
+    border:none;
+    background:#333;
+    color:white;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+.search-section input{
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    border-radius:10px;
+    margin-bottom:15px;
+}
+
+.filter-section{
+    display:flex;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.filter-btn{
+    flex:1;
+    padding:10px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    background:#eaeaea;
+}
+
+.filter-btn.active{
+    background:#333;
+    color:white;
+}
+
+.stats{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:15px;
+}
+
+#clearCompleted{
+    border:none;
+    background:#ff4d4d;
+    color:white;
+    padding:8px 12px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+#taskList{
+    list-style:none;
+}
+
+.task{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px;
+    margin-bottom:10px;
+    background:#f9f9f9;
+    border-radius:10px;
+}
+
+.task.completed span{
+    text-decoration:line-through;
+    color:gray;
+}
+
+.task-buttons button{
+    margin-left:5px;
+    border:none;
+    padding:6px 10px;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.complete{
+    background:#4caf50;
+    color:white;
+}
+
+.edit{
+    background:#2196f3;
+    color:white;
+}
+
+.delete{
+    background:#f44336;
+    color:white;
+}
+
+#emptyMessage{
+    text-align:center;
+    color:gray;
+    margin-top:20px;
+}
