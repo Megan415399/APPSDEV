@@ -1,0 +1,545 @@
+/* =====================================================
+   styles.css
+   Part 1 - Global, Navbar, Hero
+===================================================== */
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+/* ===============================
+   RESET
+================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#0f172a;
+    color:#fff;
+    overflow-x:hidden;
+    line-height:1.7;
+}
+
+img{
+    display:block;
+    width:100%;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+ul{
+    list-style:none;
+}
+
+button{
+    border:none;
+    cursor:pointer;
+    font-family:inherit;
+}
+
+/* ===============================
+   VARIABLES
+================================= */
+
+:root{
+
+    --primary:#3b82f6;
+
+    --secondary:#60a5fa;
+
+    --card:rgba(255,255,255,.05);
+
+    --border:rgba(255,255,255,.08);
+
+    --white:#ffffff;
+
+    --gray:#cbd5e1;
+
+    --transition:.35s ease;
+
+    --radius:20px;
+
+    --shadow:0 20px 60px rgba(0,0,0,.35);
+
+}
+
+/* ===============================
+   CONTAINER
+================================= */
+
+.container{
+
+    width:min(1150px,92%);
+    margin:auto;
+
+}
+
+/* ===============================
+   BACKGROUND
+================================= */
+
+.background{
+
+    position:fixed;
+
+    inset:0;
+
+    overflow:hidden;
+
+    z-index:-2;
+
+}
+
+.background span{
+
+    position:absolute;
+
+    width:250px;
+
+    height:250px;
+
+    border-radius:50%;
+
+    filter:blur(80px);
+
+    opacity:.15;
+
+}
+
+.background span:nth-child(1){
+
+    background:#2563eb;
+
+    top:-50px;
+
+    left:-50px;
+
+}
+
+.background span:nth-child(2){
+
+    background:#06b6d4;
+
+    top:50%;
+
+    right:-80px;
+
+}
+
+.background span:nth-child(3){
+
+    background:#9333ea;
+
+    bottom:-100px;
+
+    left:25%;
+
+}
+
+.background span:nth-child(4){
+
+    background:#14b8a6;
+
+    bottom:0;
+
+    right:20%;
+
+}
+
+/* ===============================
+   HEADER
+================================= */
+
+header{
+
+    position:fixed;
+
+    top:0;
+
+    width:100%;
+
+    z-index:999;
+
+    transition:.4s;
+
+}
+
+header.sticky{
+
+    background:rgba(15,23,42,.85);
+
+    backdrop-filter:blur(18px);
+
+    box-shadow:0 8px 30px rgba(0,0,0,.2);
+
+}
+
+.navbar{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    height:80px;
+
+}
+
+.logo{
+
+    font-size:1.6rem;
+
+    font-weight:800;
+
+}
+
+.logo span{
+
+    color:var(--primary);
+
+}
+
+.nav-links{
+
+    display:flex;
+
+    gap:2rem;
+
+}
+
+.nav-links a{
+
+    color:var(--gray);
+
+    transition:var(--transition);
+
+    position:relative;
+
+}
+
+.nav-links a:hover,
+
+.nav-links a.active{
+
+    color:#fff;
+
+}
+
+.nav-links a::after{
+
+    content:"";
+
+    position:absolute;
+
+    left:0;
+
+    bottom:-8px;
+
+    width:0;
+
+    height:2px;
+
+    background:var(--primary);
+
+    transition:.3s;
+
+}
+
+.nav-links a:hover::after,
+
+.nav-links a.active::after{
+
+    width:100%;
+
+}
+
+.menu-btn{
+
+    display:none;
+
+    color:white;
+
+    background:none;
+
+    font-size:1.5rem;
+
+}
+
+/* ===============================
+   HERO
+================================= */
+
+#hero{
+
+    min-height:100vh;
+
+    display:flex;
+
+    align-items:center;
+
+}
+
+.hero-container{
+
+    display:grid;
+
+    grid-template-columns:1fr 420px;
+
+    gap:5rem;
+
+    align-items:center;
+
+}
+
+.subtitle{
+
+    color:var(--primary);
+
+    font-weight:700;
+
+    margin-bottom:15px;
+
+}
+
+.hero-content h1{
+
+    font-size:4rem;
+
+    line-height:1.15;
+
+    margin-bottom:15px;
+
+}
+
+.hero-content h1 span{
+
+    display:block;
+
+    color:var(--primary);
+
+}
+
+#typing-text{
+
+    height:38px;
+
+    color:#94a3b8;
+
+    font-size:1.4rem;
+
+    margin-bottom:25px;
+
+}
+
+.description{
+
+    color:var(--gray);
+
+    max-width:600px;
+
+    margin-bottom:35px;
+
+}
+
+/* ===============================
+   BUTTONS
+================================= */
+
+.hero-buttons{
+
+    display:flex;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+.btn{
+
+    padding:15px 28px;
+
+    border-radius:50px;
+
+    transition:.35s;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    gap:10px;
+
+    font-weight:600;
+
+    position:relative;
+
+    overflow:hidden;
+
+}
+
+.btn.primary{
+
+    background:var(--primary);
+
+    color:white;
+
+}
+
+.btn.secondary{
+
+    border:1px solid var(--border);
+
+    background:rgba(255,255,255,.04);
+
+}
+
+.btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 12px 25px rgba(59,130,246,.3);
+
+}
+
+/* Ripple */
+
+.ripple{
+
+    position:absolute;
+
+    border-radius:50%;
+
+    transform:scale(0);
+
+    animation:ripple .6s linear;
+
+    background:rgba(255,255,255,.4);
+
+}
+
+@keyframes ripple{
+
+    to{
+
+        transform:scale(4);
+
+        opacity:0;
+
+    }
+
+}
+
+/* ===============================
+   PROFILE CARD
+================================= */
+
+.profile-card{
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    backdrop-filter:blur(20px);
+
+    border-radius:30px;
+
+    text-align:center;
+
+    padding:45px;
+
+    box-shadow:var(--shadow);
+
+}
+
+.profile-image img{
+    object-fit:cover;
+    object-position:center 20%;
+}
+
+.profile-card h3{
+
+    margin-bottom:10px;
+
+    font-size:1.4rem;
+
+}
+
+.profile-card p{
+
+    color:var(--gray);
+
+}
+
+/* ===============================
+   SECTION
+================================= */
+
+section{
+
+    padding:120px 0;
+
+}
+
+.section-title{
+
+    text-align:center;
+
+    margin-bottom:70px;
+
+}
+
+.section-title p{
+
+    color:var(--primary);
+
+    font-weight:700;
+
+    margin-bottom:10px;
+
+}
+
+.section-title h2{
+
+    font-size:2.5rem;
+
+}
+
+/* ===============================
+   SCROLL REVEAL
+================================= */
+
+.about-card,
+.skill-card,
+.project-card,
+.contact-card,
+.section-title{
+
+    opacity:0;
+
+    transform:translateY(40px);
+
+    transition:.8s ease;
+
+}
+
+.show{
+
+    opacity:1 !important;
+
+    transform:translateY(0) !important;
+
+}
